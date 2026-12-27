@@ -1,0 +1,12 @@
+# A free Render service sleeps after 15 idle minutes and needs about a minute to wake, which can time out an MCP client.
+# To turn this on: repository Settings, Secrets and variables, Actions, Variables, add LIVE_URL (https://....onrender.com).
+name: keep-awake
+on:
+  schedule: [{ cron: "*/10 * * * *" }]
+  workflow_dispatch:
+jobs:
+  ping:
+    if: vars.LIVE_URL != ''
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -fsS --retry 5 --retry-all-errors --max-time 90 "${{ vars.LIVE_URL }}/ping"

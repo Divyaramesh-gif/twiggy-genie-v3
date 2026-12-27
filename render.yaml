@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: twiggy-genie
+    runtime: docker
+    plan: free
+    healthCheckPath: /ping
+    envVars:
+      - { key: ENV, value: production }
+      - { key: JWT_SECRET, generateValue: true }
+      - { key: DATABASE_URL, sync: false }
+      - { key: LLM_BASE_URL, value: "https://generativelanguage.googleapis.com/v1beta/openai" }
+      - { key: LLM_API_KEY, sync: false }
+      - { key: LLM_MODEL, value: gemini-3.5-flash-lite }
+      - { key: LLM_PRICE_IN, value: "0.30" }
+      - { key: LLM_PRICE_OUT, value: "2.50" }
+      - { key: LLM_2_BASE_URL, value: "https://generativelanguage.googleapis.com/v1beta/openai" }
+      - { key: LLM_2_MODEL, value: gemini-3.8-flash }
