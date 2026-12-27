@@ -7,7 +7,11 @@ Order food from any AI assistant over MCP, or from Twiggy's own chat. Both use t
 - **Genie**: a web app with a streaming chat, a visible tool trace, restaurant browsing, a live cart and live order tracking.
 - **Extras**: voice in and out, Hinglish, group orders through a shared link, and suggestions for the time of day and the weather.
 
-**Live app:** _add your URL_ | **MCP endpoint:** _add your URL_`/mcp`
+**Live app:** https://twiggy-genie-mq0y.onrender.com
+
+**MCP endpoint:** https://twiggy-genie-mq0y.onrender.com/mcp
+
+**Live evaluation:** 8/8 checks passed.`
 
 See also [ARCHITECTURE.md](ARCHITECTURE.md), [SECURITY.md](SECURITY.md) and [EVALUATION_MATRIX.md](EVALUATION_MATRIX.md).
 
