@@ -12,6 +12,45 @@ Order food from any AI assistant over MCP, or from Twiggy's own chat. Both use t
 **MCP endpoint:** https://twiggy-genie-mq0y.onrender.com/mcp
 
 See also [ARCHITECTURE.md](ARCHITECTURE.md), [SECURITY.md](SECURITY.md) and [EVALUATION_MATRIX.md](EVALUATION_MATRIX.md).
+
+## Test logins
+
+| Email | Password |
+|---|---|
+| demo@example.com | TwiggyDemo2026 |
+
+This is a shared demo account with no real data. You can also create your own account; no email check is needed. For MCP, get a token from `POST /api/eval/token` (see "Get a test token").
+
+## Feature status
+
+| Feature | Status |
+|---|---|
+| Sign-up, login, food profile | Working |
+| Search, menus, cart, orders, tracking, cancel | Working |
+| MCP server with 8 tools at `/mcp` | Working, checked on the live URL |
+| Confirmation id, and a second yes above ₹2,000 or over budget | Working, enforced in code |
+| Diet, allergen and prompt-injection guardrails | Working, covered by tests |
+| Genie chat with streaming and a tool trace | Working |
+| Evals | 40 of 40 intents, 8 of 8 injection cases |
+| Group orders by link | Working |
+| Hinglish and time-of-day suggestions | Working |
+| Voice | Working in browsers that support speech, such as Chrome |
+| Weather suggestions | Built, tested with simulated weather; shows only in rain, heat or cold |
+| OAuth sign-in for MCP | Not built; clients use a bearer token |
+
+## AI usage log
+
+| Stage | AI used | What it did |
+|---|---|---|
+| Planning and code | Claude | Wrote most of the backend, MCP server, agent, web app and tests from the brief and my feedback |
+| Design | Claude | Redesigned the interface after I rejected the first versions and shared references |
+| Debugging | Claude | Fixed problems I found while running it on Windows, such as a blocked package and a missing API key |
+| Evals | Claude, Gemini | Claude wrote the eval script; Gemini answered as Genie. My first run scored 0 of 40 because the app wasn't running, so the script now starts the app itself |
+| Docs | Claude | Drafted the README, ARCHITECTURE and SECURITY files |
+| Inside the app | Gemini 3.5 Flash-Lite, with 3.8 Flash as backup | Runs the Genie chat |
+
+I ran the app and the evals, tested the chat, set up the database and deployed it.
+
 ## Run it
 
 Needs Python 3.12+, and Node 22+ to build the web app.
