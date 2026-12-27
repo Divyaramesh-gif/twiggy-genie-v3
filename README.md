@@ -11,10 +11,7 @@ Order food from any AI assistant over MCP, or from Twiggy's own chat. Both use t
 
 **MCP endpoint:** https://twiggy-genie-mq0y.onrender.com/mcp
 
-**Live evaluation:** 8/8 checks passed.`
-
 See also [ARCHITECTURE.md](ARCHITECTURE.md), [SECURITY.md](SECURITY.md) and [EVALUATION_MATRIX.md](EVALUATION_MATRIX.md).
-
 ## Run it
 
 Needs Python 3.12+, and Node 22+ to build the web app.
